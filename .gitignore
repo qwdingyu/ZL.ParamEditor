@@ -54,5 +54,6 @@ TestResult.xml
 nunit-*.xml
 
 
+Docs/*
 .vs/*
 .vscode/*
