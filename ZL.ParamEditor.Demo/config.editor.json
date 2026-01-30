@@ -1,0 +1,59 @@
+[
+  {
+    "Key": "AppTitile",
+    "DisplayName": "应用名称",
+    "Editor": "Text",
+    "IsRequired": true,
+    "Description": "显示在窗口标题栏的名称。"
+  },
+  {
+    "Key": "MesDeviceName",
+    "DisplayName": "Mes设备名称",
+    "Editor": "Text",
+    "Description": "按照Mes要求填写，格式为：装配F线静音房检测1"
+  },
+  {
+    "Key": "MesType",
+    "DisplayName": "Mes类型",
+    "Editor": "Text",
+    "Description": "按照Mes要求填写，格式为：静音房: 5 , SBR: 1"
+  },
+  {
+    "Key": "MesApiUrl",
+    "DisplayName": "MesApi路径",
+    "Editor": "Text",
+    "Description": "按照Mes要求填写"
+  },
+  {
+    "Key": "EnableMesUpload",
+    "DisplayName": "启用Mes上传",
+    "Editor": "Checkbox"
+  },
+  {
+    "Key": "MesUploadInterval",
+    "DisplayName": "Mes上传间隔(秒)",
+    "Editor": "Number",
+    "ValueConverterType": "MillisecondsToSeconds",
+    "DependsOn": "EnableMesUpload",
+    "VisibleWhenValueIs": true
+  },
+  {
+    "Key": "Station",
+    "DisplayName": "站点",
+    "Editor": "Dropdown",
+    "Options": { "JYF": "静音房", "SBR": "外部电检", "HP": "后排电检" }
+  },
+  {
+    "Key": "Debug",
+    "DisplayName": "是否调试模式",
+    "Editor": "Checkbox",
+    "RequiredLevel": "Admin"
+  },
+  {
+    "Key": "TestStepInterval",
+    "DisplayName": "步骤间隔(秒)",
+    "Editor": "Number",
+    "RequiredLevel": "Admin",
+    "ValueConverterType": "MillisecondsToSeconds"
+  }
+]

@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>net48;net7.0-windows</TargetFrameworks>
+		<OutputType>Library</OutputType>
+		<LangVersion>latest</LangVersion>
+		<EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+		<!-- 开启 WinForms 支持 -->
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+		<StartupObject />
+
+		<!-- 版本控制配置 -->
+		<AssemblyVersion>2.0.*</AssemblyVersion>
+		<Deterministic>false</Deterministic>
+		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+	</PropertyGroup>
+
+	<!-- 通用依赖包 -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+		<PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	</ItemGroup>
+
+	<!-- 针对 .NET Framework 4.8 的特定配置 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+		<Reference Include="System.Windows.Forms" />
+		<Reference Include="System.Data.DataSetExtensions" />
+		<Reference Include="Microsoft.CSharp" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\ZL.PFLite\ZL.PFLite.csproj"
+			Condition="Exists('..\\ZL.PFLite\\ZL.PFLite.csproj')" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Update="Utilities\DoubleBufferedPanel.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="Editors\FilePathEditor.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="Editors\GenericParameterEditor.cs" />
+		<Compile Update="Editors\GridParameterEditor.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="Editors\StringArrayEditor.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+	</ItemGroup>
+</Project>
