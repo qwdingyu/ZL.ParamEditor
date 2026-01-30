@@ -1,11 +1,4 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Globalization;
-using System.Windows.Forms;
-using ZL.ParamEditor.ConvertKit;
 
 namespace ZL.ParamEditor.EditorFactories
 {

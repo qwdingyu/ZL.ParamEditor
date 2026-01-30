@@ -1,6 +1,4 @@
 using System;
-using System.Net;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using ZL.ParamEditor.Utilities;
 
